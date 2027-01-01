@@ -66,6 +66,14 @@ jobs:
           path: device
           submodules: recursive
 
+      - name: Patch unixnu partition geometry (149 GiB unixnu / 129 GiB Data)
+        run: |
+          curl -fsSL -o /tmp/patch_unixnu_sheng.py \
+            https://raw.githubusercontent.com/z1074625870-pixel/Sheng-XNU-DualBooter/main/tools/patch_unixnu_sheng.py
+          python3 /tmp/patch_unixnu_sheng.py device \
+            --partition-gib 149 --data-gib 129 \
+            --report "$RUNNER_TEMP/unixnu-patch.json"
+          cat "$RUNNER_TEMP/unixnu-patch.json"
       - name: Resolve refs and build target
         id: refs
         env:
